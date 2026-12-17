@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZH - University Zero Harmoni (Beranda)</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            color: #1E293B;
+            background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.pc.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        nav { background: #0B192C; color: white; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #D4AF37; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand img { height: 42px; width: 42px; object-fit: contain; background: white; border-radius: 8px; padding: 2px; border: 2px solid #F3C623; }
+        .logo-badge { background: #F3C623; color: #0B192C; font-weight: bold; padding: 4px 10px; border-radius: 6px; }
+        nav a { color: white; text-decoration: none; margin-left: 14px; font-weight: 500; font-size: 14px; cursor: pointer; }
+        nav a:hover, nav a.aktif { color: #F3C623; font-weight: bold; }
+        .hero { background: linear-gradient(135deg, rgba(11, 25, 44, 0.92), rgba(74, 14, 23, 0.92)); color: white; text-align: center; padding: 50px 5%; border-bottom: 5px solid #D4AF37; }
+        .hero-logo { width: 650px; max-width: 80%; height: auto; margin-bottom: 15px; }
+        .badge { display: inline-block; background: rgba(243, 198, 35, 0.2); border: 1px solid #F3C623; color: #F3C623; padding: 5px 15px; border-radius: 20px; font-size: 13px; }
+        .hero h1 { font-size: 32px; margin: 14px auto; max-width: 800px; }
+        .hero span { color: #F3C623; }
+        .hero p { max-width: 700px; margin: 0 auto 22px; color: #E2E8F0; line-height: 1.6; }
+        .btn { display: inline-block; background: #F3C623; color: #0B192C; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; margin: 5px; cursor: pointer; border: none; font-size: 15px; }
+        .btn-outline { background: transparent; border: 2px solid #F3C623; color: white; }
+        .container { max-width: 1120px; margin: 40px auto; padding: 0 5%; }
+        h2 { text-align: center; color: #0B192C; background: rgba(255, 255, 255, 0.92); padding: 12px; border-radius: 10px; border-bottom: 3px solid #D4AF37; margin-bottom: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: rgba(255, 255, 255, 0.96); padding: 20px; border-radius: 12px; border-top: 4px solid #D4AF37; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-6px); border-top-color: #6B1420; }
+        .card h3 { color: #0B192C; margin-top: 0; }
+        .card img { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin-bottom: 12px; }
+        .list-rapi { padding-left: 18px; line-height: 1.7; margin: 0; }
+        .form-box { background: rgba(255, 255, 255, 0.97); max-width: 620px; margin: 20px auto; padding: 28px; border-radius: 12px; border-top: 5px solid #0B192C; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        label { font-weight: 600; color: #0B192C; display: block; margin-top: 6px; }
+        input, select { width: 100%; padding: 10px; margin: 6px 0 14px; border: 1.5px solid #CBD5E1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        .info-kerah { background: #FFFBEB; border-left: 4px solid #D4AF37; padding: 10px; margin: -6px 0 14px; font-size: 14px; font-weight: 600; display: none; }
+        button.btn-submit { width: 100%; background: #0B192C; color: #F3C623; border: 2px solid #D4AF37; padding: 13px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        button.btn-submit:hover { background: #F3C623; color: #0B192C; }
+        .tombol-aksi { display: inline-block; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; cursor: pointer; border: none; transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease; }
+        .tombol-aksi:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 18px rgba(243, 198, 35, 0.45); filter: brightness(1.08); }
+        .tombol-aksi:active { transform: translateY(1px) scale(0.98); }
+        footer { background: #060E1A; color: #94A3B8; text-align: center; padding: 26px 5%; margin-top: 45px; border-top: 3px solid #D4AF37; line-height: 1.7; }
+        footer strong { color: #F3C623; }
+        @media (max-width: 768px) {
+            body { background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.hp.jpg'); background-size: cover; background-position: center; background-attachment: scroll; }
+            .hero h1 { font-size: 24px; }
+            nav a { margin-left: 8px; font-size: 13px; }
+        }
+        @media print {
+            nav, footer, .aksi-dokumen { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <img src="logo.png" alt="Logo UZH" onerror="this.style.display='none'">
+            <span class="logo-badge">UZH</span>
+            <strong>University Zero Harmoni</strong>
+        </div>
+        <div>
+            <a onclick="bukaHalaman(1)" class="aktif">1. Beranda &amp; Daftar</a>
+            <a href="web2.html">2. Kurikulum &amp; Biaya</a>
+            <a href="web3.html">3. Portal Mahasiswa &amp; Kampus</a>
+        </div>
+    </nav>
+
+    <!-- TAMPILAN 1: BERANDA, SERAGAM, FASILITAS & JURUSAN -->
+    <div id="halaman1">
+        <div class="hero">
+            <img src="logo.png" alt="Logo UZH" class="hero-logo" onerror="this.style.display='none'"><br>
+            <span class="badge">KAMPUS INKLUSIF TULI &amp; DENGAR • SEMUA AGAMA &amp; SEMUA USIA</span>
+            <h1>Wujudkan Profesi Impian di <span>University Zero Harmoni</span></h1>
+            <p>Pendidikan tinggi ramah aksesibilitas dengan kosakata Bahasa Isyarat (Bisindo), Bahasa Indonesia tertulis, dan Bahasa Asing yang jelas serta mudah dipahami demi karier berpenghasilan tinggi.</p>
+            <button type="button" onclick="bukaHalaman(2)" class="btn">Daftar Sekarang</button>
+            <a href="web2.html" class="btn btn-outline">Lihat Kurikulum &amp; Biaya (Web 2)</a>
+        </div>
+
+        <div class="container" id="almamater">
+            <h2>Seragam Jas Almamater Resmi UZH</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <img src="jas1.png" alt="Jas Almamater Semester 1-4" onerror="this.style.display='none'">
+                    <h3>1. Jas Almamater Semester 1–4</h3>
+                    <p>Jas hitam resmi dengan kerah &amp; saku berwarna sesuai 10 program studi.</p>
+                </div>
+                <div class="card">
+                    <img src="jas2.png" alt="Jas Almamater Semester 5-8" onerror="this.style.display='none'">
+                    <h3>2. Jas Almamater Semester 5–8</h3>
+                    <p>Jas tingkat lanjut bermotif penuh siluet Singa &amp; Elang dengan warna sesuai program studi.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="container" id="aturan-fasilitas">
+            <h2>Aturan Berpakaian &amp; Fasilitas Lengkap Kampus UZH</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Tata Tertib Berpakaian Mahasiswa</h3>
+                    <ul class="list-rapi">
+                        <li><strong>Pakaian Bebas Rapi:</strong> Boleh kasual maupun formal, bebas memakai jaket saat dingin/suka.</li>
+                        <li><strong>Celana &amp; Rok:</strong> Celana panjang/pendek boleh. Rok panjang/pendek boleh <em>(rok pendek wajib celana pendek pengaman di dalam)</em>.</li>
+                        <li><strong>Sepatu Wajib:</strong> Wajib <strong>sneakers</strong> atau <strong>pantofel</strong> (tanpa sandal).</li>
+                        <li><strong>Penampilan Bebas:</strong> Berjilbab maupun rambut bebas sesuai kenyamanan mahasiswa.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Fasilitas Gedung, Olahraga &amp; Hunian</h3>
+                    <ul class="list-rapi">
+                        <li><strong>Olahraga &amp; Ibadah:</strong> Lapangan olahraga, kolam renang, serta tempat ibadah terpisah untuk setiap agama.</li>
+                        <li><strong>Hunian Mahasiswa:</strong> Tersedia area <strong>Kost &amp; Asrama UZH</strong> terpisah, atau boleh tinggal di rumah/kost lain.</li>
+                        <li><strong>Ruang Akademik:</strong> Auditorium, aula, ruang kelas visual, ruang dosen, perpustakaan, studio musik, lab kimia, gedung olahraga.</li>
+                        <li><strong>Akses Gedung:</strong> Lift, mesin tangga (eskalator), tangga biasa, toilet bersih, kantin sehat, dan area parkir.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container" id="jurusan">
+            <h2>Pilihan Lengkap 10 Program Studi (Klik untuk Daftar)</h2>
+            <div class="grid">
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Kedokteran & Ilmu Kesehatan')"><h3>1. Kedokteran &amp; Kesehatan</h3><p>Tenaga medis ramah aksesibilitas. <strong>(Putih)</strong></p></div>
+                                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Kedokteran & Ilmu Kesehatan')"><h3>1. Kedokteran &amp; Kesehatan</h3><p>Tenaga medis ramah aksesibilitas. <strong>(Putih)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Kimia & Sains Terapan')"><h3>2. Kimia &amp; Sains Terapan</h3><p>Riset &amp; analisis laboratorium. <strong>(Hijau)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Teknik Informatika & Coding')"><h3>3. Informatika &amp; Coding</h3><p>Pemrograman web, aplikasi &amp; AI. <strong>(Ungu)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Sastra & Bahasa Asing Terapan')"><h3>4. Bahasa Asing Terapan</h3><p>Inggris, Jepang, Korea, Mandarin &amp; Isyarat. <strong>(Biru)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Manajemen Bisnis, Ritel & Kasir')"><h3>5. Bisnis, Ritel &amp; Kasir</h3><p>Manajemen usaha, keuangan &amp; kasir. <strong>(Cokelat)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Pariwisata, Travel & Perhotelan')"><h3>6. Pariwisata &amp; Travel</h3><p>Agen perjalanan wisata &amp; perhotelan. <strong>(Oranye)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Ilmu Keolahragaan & Kepelatihan')"><h3>7. Olahraga &amp; Kepelatihan</h3><p>Pendidikan jasmani &amp; kepelatihan. <strong>(Kuning)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Teknik Robotika & Otomasi')"><h3>8. Robotika &amp; Otomasi</h3><p>Perancangan robot &amp; kendali otomatis. <strong>(Abu-abu)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Ilmu Hukum & Advokasi')"><h3>9. Ilmu Hukum &amp; Advokasi</h3><p>Hukum &amp; perlindungan hak warga. <strong>(Merah)</strong></p></div>
+                <div class="card" style="cursor:pointer;" onclick="pilihJurusan('Desain, Seni & Bidang Lainnya')"><h3>10. Desain &amp; Bidang Lainnya</h3><p>DKV, seni kreatif &amp; keahlian lainnya. <strong>(Pink)</strong></p></div>
+            </div>
+            <div style="text-align:center; margin-top:28px;">
+                <button type="button" onclick="bukaHalaman(2)" class="btn" style="padding:14px 30px; font-size:16px;">Lanjut ke Halaman 2: Formulir Pendaftaran →</button>
+            </div>
+        </div>
+    </div>
+    <!-- TAMPILAN 2: FORMULIR PENDAFTARAN -->
+    <div id="halaman2" style="display:none;">
+        <div class="container" id="daftar">
+            <div style="max-width:620px; margin:0 auto 14px;">
+                <button type="button" onclick="bukaHalaman(1)" style="width:auto; background:#0B192C; color:#F3C623; border:2px solid #D4AF37; padding:9px 18px; font-size:14px; font-weight:bold; border-radius:8px; cursor:pointer;">← Kembali ke Halaman 1 (Beranda &amp; Jurusan)</button>
+            </div>
+            <h2>Formulir Pendaftaran Mahasiswa Baru</h2>
+            <div class="form-box">
+                <form id="formUZH" onsubmit="buatDokumen(event)">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" id="nama" placeholder="Ketik nama lengkap Anda..." required>
+
+                    <label>Tempat &amp; Tanggal Lahir:</label>
+                    <input type="text" id="ttl" placeholder="Contoh: Semarang, 16 Februari 2004" required>
+
+                    <label>Jenis Kelamin:</label>
+                    <select id="gender" required>
+                        <option value="">-- Pilih Jenis Kelamin --</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+
+                    <label>Agama (Untuk Matkul Pendidikan Agama):</label>
+                    <select id="agama" required>
+                        <option value="">-- Pilih Agama --</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Kristen Protestan">Kristen Protestan</option>
+                        <option value="Katolik">Katolik</option>
+                        <option value="Hindu">Hindu</option>
+                        <option value="Buddha">Buddha</option>
+                        <option value="Konghucu">Konghucu</option>
+                    </select>
+
+                    <label>Umur (Bebas Semua Usia):</label>
+                    <input type="number" id="umur" placeholder="Contoh: 20 atau 52" required>
+
+                    <label>Kategori Mahasiswa:</label>
+                    <select id="kategori" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="Mahasiswa Tuli">Mahasiswa Tuli</option>
+                        <option value="Mahasiswa Dengar">Mahasiswa Dengar</option>
+                    </select>
+
+                    <label>Pilih Jurusan Impian:</label>
+                    <select id="selectJurusan" onchange="tampilWarnaKerah()" required>
+                        <option value="">-- Pilih Jurusan --</option>
+                        <option value="Kedokteran & Ilmu Kesehatan">1. Kedokteran &amp; Kesehatan</option>
+                        <option value="Kimia & Sains Terapan">2. Kimia &amp; Sains Terapan</option>
+                        <option value="Teknik Informatika & Coding">3. Informatika &amp; Coding</option>
+                        <option value="Sastra & Bahasa Asing Terapan">4. Bahasa Asing Terapan</option>
+                        <option value="Manajemen Bisnis, Ritel & Kasir">5. Bisnis, Ritel &amp; Kasir</option>
+                        <option value="Pariwisata, Travel & Perhotelan">6. Pariwisata &amp; Travel</option>
+                        <option value="Ilmu Keolahragaan & Kepelatihan">7. Olahraga &amp; Kepelatihan</option>
+                        <option value="Teknik Robotika & Otomasi">8. Robotika &amp; Otomasi</option>
+                        <option value="Ilmu Hukum & Advokasi">9. Ilmu Hukum &amp; Advokasi</option>
+                        <option value="Desain, Seni & Bidang Lainnya">10. Desain &amp; Bidang Lainnya</option>
+                    </select>
+                    <div id="infoAlmamater" class="info-kerah"></div>
+
+                    <label>Pilih Semester (Semester 1 – 8):</label>
+                    <select id="semester" onchange="tampilWarnaKerah()" required>
+                        <option value="Semester 1">Semester 1 (Jas Hitam Kerah Jurusan)</option>
+                        <option value="Semester 2">Semester 2 (Jas Hitam Kerah Jurusan)</option>
+                        <option value="Semester 3">Semester 3 (Jas Hitam Kerah Jurusan)</option>
+                        <option value="Semester 4">Semester 4 (Jas Hitam Kerah Jurusan)</option>
+                        <option value="Semester 5">Semester 5 (Jas Motif Singa &amp; Elang)</option>
+                        <option value="Semester 6">Semester 6 (Jas Motif Singa &amp; Elang)</option>
+                        <option value="Semester 7">Semester 7 (Jas Motif Singa &amp; Elang)</option>
+                        <option value="Semester 8">Semester 8 (Jas Motif Singa &amp; Elang)</option>
+                    </select>
+
+                    <label>Model Potongan &amp; Ukuran Jas Almamater:</label>
+                    <select id="ukuranJas" required>
+                        <option value="">-- Pilih Model &amp; Ukuran --</option>
+                        <option value="Pria - Potongan Reguler (S - XXL)">Pria - Potongan Reguler (S - XXL)</option>
+                        <option value="Pria - Potongan Perut Lebar / Big Size (3XL - 5XL)">Pria - Potongan Perut Lebar / Big Size (3XL - 5XL)</option>
+                        <option value="Wanita - Potongan Reguler (S - XXL)">Wanita - Potongan Reguler (S - XXL)</option>
+                        <option value="Wanita - Potongan Perut & Pinggul Lebar / Big Size (3XL - 5XL)">Wanita - Potongan Perut &amp; Pinggul Lebar / Big Size (3XL - 5XL)</option>
+                    </select>
+
+                    <label>Pilihan Hunian Mahasiswa UZH:</label>
+                    <select id="hunian" required>
+                        <option value="Tak Perlu (Rumah Saya / Kost Lain)">Tak Perlu (Rumah Saya / Kost Lain)</option>
+                        <option value="Kost UZH">Kost UZH</option>
+                        <option value="Asrama UZH">Asrama UZH</option>
+                    </select>
+
+                    <label>Alamat Email Anda:</label>
+                    <input type="email" id="emailUser" placeholder="Contoh: nama@gmail.com" required>
+
+                    <label>Nomor WhatsApp Anda (Untuk Chat / Video Call):</label>
+                    <input type="tel" id="noWa" placeholder="Contoh: 081234567890" required>
+
+                    <label>Pilihan Layanan Komunikasi Admin / Kasir:</label>
+                    <select id="layanan" required>
+                        <option value="Chat Teks WhatsApp">Chat Teks WhatsApp (Bahasa Jelas)</option>
+                        <option value="Video Call Bahasa Isyarat (Bisindo)">Video Call Bahasa Isyarat (Bisindo)</option>
+                        <option value="Telepon Suara">Telepon Suara</option>
+                        <option value="Datang Langsung ke Loket/Kasir Kampus">Datang Langsung ke Loket/Kasir Kampus</option>
+                    </select>
+
+                    <button type="submit" class="btn-submit">Selesai (Done) — Buat Dokumen Form</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- TAMPILAN 3: DOKUMEN BUKTI PENDAFTARAN (WORD / WPS / CETAK / WA) -->
+    <div id="buktiDaftar" style="display:none; max-width:750px; margin:30px auto; padding:0 16px;"></div>
+
+    <footer>
+        <strong>UZH — UNIVERSITY ZERO HARMONI</strong><br>
+        Email: universityzeroharmoni@gmail.com • WA / Telepon: 089516654462 / 90823<br>
+        Alamat Kampus: Seluruh Provinsi Nusantara Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali &amp; Nusa Tenggara, Maluku, Papua)
+    </footer>
+
+        <script>
+        const nomorAdminWA = '/6289516654462';
+
+        const warna = {
+            "Kedokteran & Ilmu Kesehatan": "Putih",
+            "Kimia & Sains Terapan": "Hijau",
+            "Teknik Informatika & Coding": "Ungu",
+            "Sastra & Bahasa Asing Terapan": "Biru",
+            "Manajemen Bisnis, Ritel & Kasir": "Cokelat",
+            "Pariwisata, Travel & Perhotelan": "Oranye",
+            "Ilmu Keolahragaan & Kepelatihan": "Kuning",
+            "Teknik Robotika & Otomasi": "Abu-abu",
+            "Ilmu Hukum & Advokasi": "Merah",
+            "Desain, Seni & Bidang Lainnya": "Pink"
+        };
+
+        function bukaHalaman(nomor) {
+            document.getElementById('halaman1').style.display = (nomor === 1) ? 'block' : 'none';
+            document.getElementById('halaman2').style.display = (nomor === 2) ? 'block' : 'none';
+            document.getElementById('buktiDaftar').style.display = (nomor === 3) ? 'block' : 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function infoJas(j, smt) {
+            const w = warna[j];
+            if (!w) return "";
+            const lanjut = ["Semester 5", "Semester 6", "Semester 7", "Semester 8"].includes(smt);
+            return lanjut ? "Jas Motif Singa & Elang Warna " + w + " (" + smt + ")" : "Jas Hitam Kerah Warna " + w + " (" + smt + ")";
+        }
+
+        function tampilWarnaKerah() {
+            const j = document.getElementById('selectJurusan').value;
+            const smt = document.getElementById('semester').value;
+            const box = document.getElementById('infoAlmamater');
+            if (warna[j]) {
+                box.style.display = 'block';
+                box.innerHTML = '🧥 Seragam Almamater Resmi: <strong>' + infoJas(j, smt) + '</strong>';
+            } else {
+                box.style.display = 'none';
+            }
+        }
+
+        function pilihJurusan(nama) {
+            document.getElementById('selectJurusan').value = nama;
+            tampilWarnaKerah();
+            bukaHalaman(2);
+        }
+
+        function buatDokumen(e) {
+            e.preventDefault();
+            const j = document.getElementById('selectJurusan').value;
+            const smt = document.getElementById('semester').value;
+            const d = {
+                nama: document.getElementById('nama').value,
+                ttl: document.getElementById('ttl').value,
+                gender: document.getElementById('gender').value,
+                agama: document.getElementById('agama').value,
+                umur: document.getElementById('umur').value,
+                kategori: document.getElementById('kategori').value,
+                jurusan: j,
+                semester: smt,
+                almamater: infoJas(j, smt),
+                ukuran: document.getElementById('ukuranJas').value,
+                hunian: document.getElementById('hunian').value,
+                email: document.getElementById('emailUser').value,
+                wa: document.getElementById('noWa').value,
+                layanan: document.getElementById('layanan').value
+            };
+
+            const isi = '<div style="border:2px solid #0B192C; padding:28px; background:white; color:#0B192C; font-family:\'Times New Roman\', serif; border-radius:8px; line-height:1.8;">' +
+                '<div style="text-align:center; margin-bottom:8px;"><img src="logo.png" alt="Logo UZH" style="width:110px; height:auto;"></div>' +
+                '<p style="text-align:center; font-size:12px; margin:4px 0 12px;">Email: universityzeroharmoni@gmail.com • WA/Tlp: 089516654462 / 90823 • Seluruh Provinsi Nusantara Indonesia</p><hr>' +
+                '<h3 style="text-align:center; text-decoration:underline; margin:14px 0;">BUKTI PENDAFTARAN MAHASISWA BARU</h3>' +
+                '<div><strong>Nama Lengkap:</strong> ' + d.nama + '</div>' +
+                '<div><strong>Tempat, Tgl Lahir:</strong> ' + d.ttl + '</div>' +
+                '<div><strong>Jenis Kelamin:</strong> ' + d.gender + '</div>' +
+                '<div><strong>Agama (Matkul):</strong> ' + d.agama + '</div>' +
+                '<div><strong>Umur:</strong> ' + d.umur + ' Tahun</div>' +
+                '<div><strong>Kategori:</strong> ' + d.kategori + '</div>' +
+                '<div><strong>Program Studi:</strong> ' + d.jurusan + '</div>' +
+                '<div><strong>Semester:</strong> ' + d.semester + '</div>' +
+                '<div><strong>Almamater:</strong> ' + d.almamater + '</div>' +
+                '<div><strong>Ukuran Jas:</strong> ' + d.ukuran + '</div>' +
+                '<div><strong>Hunian:</strong> ' + d.hunian + '</div>' +
+                '<div><strong>Email Pendaftar:</strong> ' + d.email + '</div>' +
+                '<div><strong>No. WhatsApp:</strong> ' + d.wa + '</div>' +
+                '<div><strong>Layanan:</strong> ' + d.layanan + '</div>' +
+                '<p style="font-size:12px; font-style:italic; margin-top:15px;">*Bawa dokumen ini ke Loket/Kasir UZH atau kirim via WhatsApp/Email resmi kampus.</p></div>';
+
+            const wordXml = '\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://w3.org">' +
+                '<head><meta charset="utf-8"><title>Bukti Daftar UZH - ' + d.nama + '</title>' +
+                '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+                '</head><body style="font-family:\'Times New Roman\', serif;">' + isi + '</body></html>';
+
+            const blob = new Blob([wordXml], { type: 'application/msword;charset=utf-8' });
+            const urlWord = URL.createObjectURL(blob);
+            const namaFile = 'Bukti_Daftar_UZH_' + d.nama.trim().replace(/\s+/g, '_') + '.doc';
+
+            const teksWA = encodeURIComponent(
+                'Halo Admin/Kasir UZH, saya mendaftar:\n' +
+                'Nama: ' + d.nama + '\n' +
+                'TTL: ' + d.ttl + '\n' +
+                'Jenis Kelamin: ' + d.gender + '\n' +
+                'Agama: ' + d.agama + '\n' +
+                'Umur: ' + d.umur + ' Tahun\n' +
+                'Kategori: ' + d.kategori + '\n' +
+                'Jurusan: ' + d.jurusan + '\n' +
+                'Semester: ' + d.semester + '\n' +
+                'Almamater: ' + d.almamater + ' (' + d.ukuran + ')\n' +
+                'Hunian: ' + d.hunian + '\n' +
+                'Email: ' + d.email + '\n' +
+                'No. WA: ' + d.wa + '\n' +
+                'Layanan: ' + d.layanan
+            );
+
+            bukaHalaman(3);
+            const box = document.getElementById('buktiDaftar');
+            box.innerHTML = isi +
+                '<div class="aksi-dokumen" style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">' +
+                '<a class="tombol-aksi" href="' + urlWord + '" download="' + namaFile + '" onclick="unduhDokumen(event, \'' + urlWord + '\', \'' + namaFile + '\')" style="background:#1D4ED8; color:white;">📄 Unduh Word (.doc)</a>' +
+                '<a class="tombol-aksi" href="' + urlWord + '" download="' + namaFile + '" onclick="unduhDokumen(event, \'' + urlWord + '\', \'' + namaFile + '\')" style="background:#D97706; color:white;">📂 Buka / Unduh WPS (.doc)</a>' +
+                '<button type="button" class="tombol-aksi" onclick="window.print()" style="background:#0F172A; color:white;">🖨️ Print Kertas</button>' +
+                '<a class="tombol-aksi" href="https://wa.me' + nomorAdminWA + '?text=' + teksWA + '" target="_blank" style="background:#15803D; color:white;">💬 Kirim WA</a>' +
+                '</div>' +
+                '<div class="aksi-dokumen" style="margin-top:16px; text-align:center;">' +
+                '<a onclick="bukaHalaman(2)" style="color:#F3C623; font-weight:bold; text-decoration:underline; cursor:pointer; margin-right:18px;">← Ubah Data Form (Halaman 2)</a>' +
+                '<a onclick="bukaHalaman(1)" style="color:white; font-weight:bold; text-decoration:underline; cursor:pointer;">← Kembali ke Beranda (Halaman 1)</a>' +
+                '</div>';
+        }
+
+        function unduhDokumen(e, url, namaFile) {
+            e.preventDefault();
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = namaFile;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        if (window.location.hash === '#daftar') {
+            bukaHalaman(2);
+        }
+    </script>
+</body>
+</html>

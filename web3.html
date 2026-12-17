@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZH - Portal Mahasiswa &amp; Kampus</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            color: #1E293B;
+            background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.pc.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        nav {
+            background: #0B192C;
+            color: white;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #D4AF37;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand img { height: 42px; width: 42px; object-fit: contain; background: white; border-radius: 8px; padding: 2px; border: 2px solid #F3C623; }
+        .logo-badge { background: #F3C623; color: #0B192C; font-weight: bold; padding: 4px 10px; border-radius: 6px; }
+        nav a { color: white; text-decoration: none; margin-left: 14px; font-weight: 500; font-size: 14px; }
+        nav a:hover, nav a.aktif { color: #F3C623; font-weight: bold; }
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 25, 44, 0.92), rgba(74, 14, 23, 0.92));
+            color: white;
+            text-align: center;
+            padding: 42px 5%;
+            border-bottom: 5px solid #D4AF37;
+        }
+        .badge { display: inline-block; background: rgba(243, 198, 35, 0.2); border: 1px solid #F3C623; color: #F3C623; padding: 5px 15px; border-radius: 20px; font-size: 13px; }
+        .hero h1 { font-size: 30px; margin: 12px auto; max-width: 800px; }
+        .hero span { color: #F3C623; }
+        .hero p { max-width: 700px; margin: 0 auto; color: #E2E8F0; line-height: 1.6; }
+        .container { max-width: 1120px; margin: 36px auto; padding: 0 5%; }
+        h2 { text-align: center; color: #0B192C; background: rgba(255, 255, 255, 0.94); padding: 12px; border-radius: 10px; border-bottom: 3px solid #D4AF37; margin-bottom: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-bottom: 28px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: rgba(255, 255, 255, 0.96); padding: 22px; border-radius: 12px; border-top: 4px solid #D4AF37; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .card h3 { color: #0B192C; margin-top: 0; }
+        label { font-weight: 600; color: #0B192C; display: block; margin-top: 8px; }
+        input, select { width: 100%; padding: 10px; margin: 6px 0 14px; border: 1.5px solid #CBD5E1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+        button.btn-submit { width: 100%; background: #0B192C; color: #F3C623; border: 2px solid #D4AF37; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; }
+        button.btn-submit:hover { background: #F3C623; color: #0B192C; }
+        .pengumuman-item { border-bottom: 1px solid #E2E8F0; padding: 12px 0; }
+        .pengumuman-item:last-child { border-bottom: none; }
+        .tag { display: inline-block; background: #0B192C; color: #F3C623; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+        .btn-aksi { display: inline-block; background: #15803D; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; margin-top: 10px; }
+        .btn-aksi:hover { filter: brightness(1.1); }
+        #dashboardMhs { display: none; background: #FFFBEB; border: 2px solid #D4AF37; padding: 18px; border-radius: 10px; margin-top: 15px; }
+        footer { background: #060E1A; color: #94A3B8; text-align: center; padding: 26px 5%; margin-top: 45px; border-top: 3px solid #D4AF37; line-height: 1.7; }
+        footer strong { color: #F3C623; }
+        @media (max-width: 768px) {
+            body { background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.hp.jpg'); background-size: cover; background-attachment: scroll; }
+            .hero h1 { font-size: 24px; }
+            nav a { margin-left: 8px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <img src="logo.png" alt="Logo UZH" onerror="this.style.display='none'">
+            <span class="logo-badge">UZH</span>
+            <strong>University Zero Harmoni</strong>
+        </div>
+        <div>
+            <a href="index.html">1. Beranda &amp; Daftar</a>
+            <a href="web2.html">2. Kurikulum &amp; Biaya</a>
+            <a href="web3.html" class="aktif">3. Portal Mahasiswa &amp; Kampus</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <span class="badge">PORTAL AKADEMIK INKLUSIF • AKSES VISUAL &amp; BISINDO</span>
+        <h1>Portal Mahasiswa &amp; <span>Layanan Kampus UZH</span></h1>
+        <p>Akses SIAKAD, jadwal kuliah visual, layanan Juru Bahasa Isyarat (Bisindo), serta informasi hunian dan akademik Nusantara dalam satu halaman.</p>
+    </div>
+
+    <div class="container">
+        <h2>I. Layanan Akademik &amp; Informasi Kampus</h2>
+        <div class="grid-2">
+            <!-- KOLOM KIRI: LOGIN SIAKAD -->
+            <div class="card">
+                <h3>Login SIAKAD Mahasiswa UZH</h3>
+                <form onsubmit="loginSIAKAD(event)">
+                    <label>NIM / Nama Lengkap Mahasiswa:</label>
+                    <input type="text" id="nimInput" placeholder="Contoh: UZH2026001" required>
+
+                    <label>Program Studi:</label>
+                    <select id="prodiLogin" required>
+                        <option value="">-- Pilih Jurusan Anda --</option>
+                        <option value="Kedokteran &amp; Ilmu Kesehatan (Putih)">1. Kedokteran &amp; Kesehatan</option>
+                        <option value="Kimia &amp; Sains Terapan (Hijau)">2. Kimia &amp; Sains Terapan</option>
+                        <option value="Teknik Informatika &amp; Coding (Ungu)">3. Informatika &amp; Coding</option>
+                        <option value="Sastra &amp; Bahasa Asing Terapan (Biru)">4. Bahasa Asing Terapan</option>
+                        <option value="Manajemen Bisnis, Ritel &amp; Kasir (Cokelat)">5. Bisnis, Ritel &amp; Kasir</option>
+                        <option value="Pariwisata, Travel &amp; Perhotelan (Oranye)">6. Pariwisata &amp; Travel</option>
+                        <option value="Ilmu Keolahragaan &amp; Kepelatihan (Kuning)">7. Olahraga &amp; Kepelatihan</option>
+                        <option value="Teknik Robotika &amp; Otomasi (Abu-abu)">8. Robotika &amp; Otomasi</option>
+                        <option value="Ilmu Hukum &amp; Advokasi (Merah)">9. Ilmu Hukum &amp; Advokasi</option>
+                        <option value="Desain, Seni &amp; Bidang Lainnya (Pink)">10. Desain &amp; Bidang Lainnya</option>
+                    </select>
+
+                    <label>Kata Sandi:</label>
+                    <input type="password" id="passInput" placeholder="Masukkan kata sandi..." required>
+
+                    <button type="submit" class="btn-submit">Masuk Portal SIAKAD</button>
+                </form>
+
+                <div id="dashboardMhs">
+                    <strong style="color:#0B192C; font-size:16px;">Berhasil Masuk SIAKAD UZH!</strong>
+                    <p id="infoMhs" style="margin:8px 0; line-height:1.6;"></p>
+                    <button type="button" onclick="logoutSIAKAD()" style="background:#6B1420; color:white; border:none; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:bold;">Keluar Akun</button>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN: PAPAN PENGUMUMAN -->
+            <div class="card">
+                <h3>Papan Pengumuman Kampus UZH</h3>
+
+                <div class="pengumuman-item">
+                    <span class="tag">AKSESIBILITAS &amp; BISINDO</span>
+                    <h4 style="margin:4px 0; color:#0B192C;">Layanan Pendamping JBI &amp; Transkrip Visual</h4>
+                    <p style="margin:0; font-size:14px; line-height:1.6;">Seluruh kelas dilengkapi materi visual teks bahasa Indonesia jelas serta pendampingan Juru Bahasa Isyarat (Bisindo) bagi Mahasiswa Tuli.</p>
+                </div>
+
+                <div class="pengumuman-item">
+                    <span class="tag">ALMAMATER RESMI</span>
+                    <h4 style="margin:4px 0; color:#0B192C;">Pengambilan Jas Almamater Semester 1–4 &amp; 5–8</h4>
+                    <p style="margin:0; font-size:14px; line-height:1.6;">Jas Hitam Kerah Warna (Smt 1–4) dan Jas Motif Singa &amp; Elang (Smt 5–8) dapat diambil di Loket Kampus UZH sesuai ukuran yang dipilih.</p>
+                </div>
+
+                <div class="pengumuman-item">
+                    <span class="tag">HUNIAN &amp; RUMAH IBADAH</span>
+                    <h4 style="margin:4px 0; color:#0B192C;">Kost &amp; Asrama UZH Terpisah</h4>
+                    <p style="margin:0; font-size:14px; line-height:1.6;">Tersedia Kost UZH (bel lampu visual ramah Tuli), Asrama UZH, serta fasilitas ibadah lengkap untuk 6 agama di seluruh cabang provinsi.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>II. Layanan Bantuan Mahasiswa (Ramah Tuli &amp; Dengar)</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Chat Teks WhatsApp</h3>
+                <p style="line-height:1.6;">Konsultasi KRS, pembayaran UKT, dan info kost/asrama melalui pesan teks berbahasa jelas.</p>
+                <a class="btn-aksi" href="https://wa.me." target="_blank">Chat Admin UZH</a>
+            </div>
+
+            <div class="card">
+                <h3>Video Call Bisindo</h3>
+                <p style="line-height:1.6;">Panggilan video khusus Mahasiswa Tuli bersama staf kampus yang menguasai Bahasa Isyarat Indonesia.</p>
+                <a class="btn-aksi" href="https://wa.me." target="_blank">Ajukan Video Call</a>
+            </div>
+
+            <div class="card">
+                <h3>Email &amp; Loket Resmi</h3>
+                <p style="line-height:1.6;">Kirim berkas atau hubungi telepon kampus di nomor <strong>089516654462 / 90823</strong>.</p>
+                <a class="btn-aksi" style="background:#0B192C; border:1px solid #D4AF37; color:#F3C623;" href="mailto:universityzeroharmoni@gmail.com">Kirim Email UZH</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>UZH — UNIVERSITY ZERO HARMONI</strong><br>
+        Email: universityzeroharmoni@gmail.com • WA / Telepon: 089516654462 / 90823<br>
+        Alamat Kampus: Seluruh Provinsi Nusantara Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali &amp; Nusa Tenggara, Maluku, Papua)
+    </footer>
+
+    <script>
+        function loginSIAKAD(e) {
+            e.preventDefault();
+            const nim = document.getElementById('nimInput').value;
+            const prodi = document.getElementById('prodiLogin').value;
+            document.getElementById('infoMhs').innerHTML =
+                '<strong>NIM/Nama:</strong> ' + nim + '<br>' +
+                '<strong>Program Studi:</strong> ' + prodi + '<br>' +
+                '<strong>Status Akademik:</strong> Aktif (Akses Visual &amp; Bisindo Terhubung)';
+            document.getElementById('dashboardMhs').style.display = 'block';
+        }
+
+        function logoutSIAKAD() {
+            document.getElementById('dashboardMhs').style.display = 'none';
+            document.getElementById('nimInput').value = '';
+            document.getElementById('passInput').value = '';
+        }
+    </script>
+</body>
+</html>

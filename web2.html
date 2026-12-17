@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UZH - Kurikulum &amp; Biaya Kuliah</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            color: #1E293B;
+            background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.pc.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        nav { background: #0B192C; color: white; padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #D4AF37; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand img { height: 42px; width: 42px; object-fit: contain; background: white; border-radius: 8px; padding: 2px; border: 2px solid #F3C623; }
+        .logo-badge { background: #F3C623; color: #0B192C; font-weight: bold; padding: 4px 10px; border-radius: 6px; }
+        nav a { color: white; text-decoration: none; margin-left: 14px; font-weight: 500; font-size: 14px; }
+        nav a:hover, nav a.aktif { color: #F3C623; font-weight: bold; }
+        .hero { background: linear-gradient(135deg, rgba(11, 25, 44, 0.92), rgba(74, 14, 23, 0.92)); color: white; text-align: center; padding: 42px 5%; border-bottom: 5px solid #D4AF37; }
+        .hero h1 { font-size: 30px; margin: 10px auto; max-width: 800px; }
+        .hero span { color: #F3C623; }
+        .hero p { max-width: 700px; margin: 0 auto; color: #E2E8F0; line-height: 1.6; }
+        .container { max-width: 1120px; margin: 36px auto; padding: 0 5%; }
+        h2 { text-align: center; color: #0B192C; background: rgba(255, 255, 255, 0.94); padding: 12px; border-radius: 10px; border-bottom: 3px solid #D4AF37; margin-bottom: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 28px; }
+        .card { background: rgba(255, 255, 255, 0.96); padding: 22px; border-radius: 12px; border-top: 4px solid #D4AF37; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .card h3 { color: #0B192C; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+        th { background: #0B192C; color: #F3C623; padding: 12px; text-align: left; }
+        td { padding: 11px 12px; border-bottom: 1px solid #E2E8F0; }
+        tr:nth-child(even) { background: #F8FAFC; }
+        select { width: 100%; padding: 10px; margin: 6px 0 14px; border: 1.5px solid #CBD5E1; border-radius: 6px; font-size: 15px; }
+        .hasil-hitung { background: #FFFBEB; border: 2px solid #D4AF37; padding: 16px; border-radius: 8px; margin-top: 12px; font-size: 16px; color: #0B192C; }
+        .btn { display: inline-block; background: #F3C623; color: #0B192C; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 14px; }
+        footer { background: #060E1A; color: #94A3B8; text-align: center; padding: 26px 5%; margin-top: 45px; border-top: 3px solid #D4AF37; line-height: 1.7; }
+        footer strong { color: #F3C623; }
+        @media (max-width: 768px) {
+            body { background: linear-gradient(rgba(11, 25, 44, 0.26), rgba(11, 25, 44, 0.26)), url('bg.hp.jpg'); background-size: cover; background-attachment: scroll; }
+            .hero h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">
+            <img src="logo.png" alt="Logo UZH" onerror="this.style.display='none'">
+            <span class="logo-badge">UZH</span>
+            <strong>University Zero Harmoni</strong>
+        </div>
+        <div>
+            <a href="index.html">1. Beranda &amp; Daftar</a>
+            <a href="web2.html" class="aktif">2. Kurikulum &amp; Biaya</a>
+            <a href="web3.html">3. Portal Mahasiswa &amp; Kampus</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Kurikulum Inklusif &amp; <span>Rincian Biaya Kuliah UZH</span></h1>
+        <p>Sistem pembelajaran berbasis praktik nyata, aksesibilitas penuh (Bisindo &amp; Teks Visual), serta biaya pendidikan terjangkau tanpa biaya tersembunyi.</p>
+    </div>
+
+    <div class="container">
+        <h2>I. Struktur Kurikulum &amp; Sistem Belajar (Semester 1 – 8)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>📚 Tahap Dasar &amp; Praktik (Semester 1–4)</h3>
+                <ul style="line-height:1.7; padding-left:18px;">
+                    <li><strong>70% Praktik &amp; 30% Teori Visual:</strong> Materi disajikan dengan diagram jelas, demonstrasi langsung, dan teks terstruktur.</li>
+                    <li><strong>Bahasa Komunikasi Kampus:</strong> Bahasa Isyarat Indonesia (Bisindo), Bahasa Indonesia baku tertulis, dan Bahasa Asing sesuai jurusan.</li>
+                    <li><strong>Pendidikan Agama &amp; Etika Profesi:</strong> Sesuai keyakinan masing-masing mahasiswa.</li>
+                    <li><strong>Almamater Tahap Awal:</strong> Jas Hitam Kerah Warna Jurusan.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🎓 Tahap Keahlian &amp; Karier (Semester 5–8)</h3>
+                <ul style="line-height:1.7; padding-left:18px;">
+                    <li><strong>Magang &amp; Proyek Industri:</strong> Penempatan kerja praktik di perusahaan, rumah sakit, hotel, sekolah, atau instansi mitra.</li>
+                    <li><strong>Sertifikasi Keahlian Profesi:</strong> Bekal portofolio siap kerja bergaji tinggi atau membuka usaha mandiri.</li>
+                    <li><strong>Tugas Akhir Fleksibel:</strong> Dapat berupa karya proyek nyata, aplikasi, riset, maupun laporan praktik.</li>
+                    <li><strong>Almamater Tingkat Lanjut:</strong> Jas Motif Penuh Singa &amp; Elang.</li>
+                </ul>
+            </div>
+        </div>
+        <h2>II. Rincian Biaya Pendidikan, Jas Almamater &amp; Hunian</h2>
+        <div class="card" style="overflow-x:auto; margin-bottom:28px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Komponen Biaya</th>
+                        <th>Keterangan</th>
+                        <th>Nominal Biaya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Formulir &amp; Pendaftaran Awal</strong></td>
+                        <td>Dibayar 1 kali saat daftar ulang di Loket/Kasir UZH</td>
+                        <td><strong>Rp 150.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. UKT / SPP Per Semester (Semua Jurusan)</strong></td>
+                        <td>Sudah termasuk akses Bisindo, modul visual &amp; laboratorium</td>
+                        <td><strong>Rp 2.500.000 / Semester</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Jas Almamater Reguler (Semester 1–4)</strong></td>
+                        <td>Jas Hitam Kerah Warna Jurusan (Semua Ukuran S–5XL)</td>
+                        <td><strong>Rp 350.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Jas Almamater Lanjutan (Semester 5–8)</strong></td>
+                        <td>Jas Motif Penuh Singa &amp; Elang (Semua Ukuran S–5XL)</td>
+                        <td><strong>Rp 500.000</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Kost UZH (Opsional)</strong></td>
+                        <td>Kamar lengkap, Wi-Fi, bel lampu visual ramah Tuli</td>
+                        <td><strong>Rp 750.000 / Bulan</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Asrama UZH (Opsional)</strong></td>
+                        <td>Kamar asrama kampus, keamanan 24 jam &amp; ruang bersama</td>
+                        <td><strong>Rp 550.000 / Bulan</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>7. Beasiswa Inklusif UZH</strong></td>
+                        <td>Potongan biaya hingga 50%–100% bagi mahasiswa berprestasi / kurang mampu</td>
+                        <td><strong>Gratis / Potongan Khusus</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>III. Kalkulator Estimasi Biaya Awal Mahasiswa Baru</h2>
+        <div class="card" style="max-width:650px; margin:0 auto;">
+            <label><strong>Pilih Paket Semester Masuk:</strong></label>
+            <select id="pilihSmt" onchange="hitungBiaya()">
+                <option value="350000">Semester 1–4 (Jas Hitam Kerah Warna — Rp 350.000)</option>
+                <option value="500000">Semester 5–8 (Jas Motif Singa &amp; Elang — Rp 500.000)</option>
+            </select>
+
+            <label><strong>Pilih Hunian Mahasiswa (Bulan Pertama):</strong></label>
+            <select id="pilihHunian" onchange="hitungBiaya()">
+                <option value="0">Tak Perlu / Rumah Sendiri (Rp 0)</option>
+                <option value="750000">Kost UZH (Rp 750.000 / bulan)</option>
+                <option value="550000">Asrama UZH (Rp 550.000 / bulan)</option>
+            </select>
+
+            <div class="hasil-hitung" id="boxTotal">
+                <div>Biaya Pendaftaran Awal: <strong>Rp 150.000</strong></div>
+                <div>UKT Semester Pertama: <strong>Rp 2.500.000</strong></div>
+                <div>Jas Almamater: <strong id="biayaJasText">Rp 350.000</strong></div>
+                <div>Hunian Bulan Pertama: <strong id="biayaHunianText">Rp 0</strong></div>
+                <hr style="border:1px solid #D4AF37; margin:10px 0;">
+                <div style="font-size:18px; color:#6B1420;">Total Estimasi Awal: <strong id="totalText">Rp 3.000.000</strong></div>
+            </div>
+
+            <div style="text-align:center;">
+                <a href="index.html#daftar" class="btn">Lanjut ke Halaman Pendaftaran (Web 1) →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>UZH — UNIVERSITY ZERO HARMONI</strong><br>
+        Email: universityzeroharmoni@gmail.com • WA / Telepon: 089516654462 / 90823<br>
+        Alamat Kampus: Seluruh Provinsi Nusantara Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali &amp; Nusa Tenggara, Maluku, Papua)
+    </footer>
+
+    <script>
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toLocaleString('id-ID');
+        }
+        function hitungBiaya() {
+            const daftar = 150000;
+            const ukt = 2500000;
+            const jas = parseInt(document.getElementById('pilihSmt').value);
+            const hunian = parseInt(document.getElementById('pilihHunian').value);
+            const total = daftar + ukt + jas + hunian;
+
+            document.getElementById('biayaJasText').textContent = formatRupiah(jas);
+            document.getElementById('biayaHunianText').textContent = formatRupiah(hunian);
+            document.getElementById('totalText').textContent = formatRupiah(total);
+        }
+    </script>
+</body>
+</html>
