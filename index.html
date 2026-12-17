@@ -330,10 +330,20 @@
                 layanan: document.getElementById('layanan').value
             };
 
-            const urlLogoOnline = ['https:/', 'zhura156.github.io', 'uzh', 'logo.png'].join('/');
+            let sumberLogo = ['https:/', 'zhura156.github.io', 'uzh', 'logo.png'].join('/');
+            const imgEl = document.querySelector('.hero-logo');
+            if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+                try {
+                    const c = document.createElement('canvas');
+                    c.width = 180;
+                    c.height = Math.round(180 * (imgEl.naturalHeight / imgEl.naturalWidth));
+                    c.getContext('2d').drawImage(imgEl, 0, 0, c.width, c.height);
+                    sumberLogo = c.toDataURL('image/png');
+                } catch (err) {}
+            }
 
             const isi = '<div style="border:2px solid #000000; padding:24px; background:white; color:#000000; font-family:\'Times New Roman\', serif;">' +
-                '<div style="text-align:center; margin-bottom:6px;"><img src="' + urlLogoOnline + '" alt="Logo UZH" width="95" height="95" style="width:95px; height:95px;"></div>' +
+                '<div style="text-align:center; margin-bottom:6px;"><img src="' + sumberLogo + '" alt="Logo UZH" width="130" style="width:130px; height:auto;"></div>' +
                 '<p style="text-align:center; font-size:11px; margin:2px 0 10px;">Email: universityzeroharmoni@gmail.com • WA/Tlp: 089516654462 / 90823<br>Alamat Kampus: Seluruh Provinsi Nusantara Indonesia (Sumatra, Jawa, Kalimantan, Sulawesi, Bali &amp; Nusa Tenggara, Maluku, Papua)</p>' +
                 '<hr style="border:1px solid #000;">' +
                 '<h3 style="text-align:center; text-decoration:underline; margin:12px 0 4px; font-size:15px;">BUKTI PENDAFTARAN CALON MAHASISWA BARU</h3>' +
